@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-)y(7cv(cyd*ker^n&s0^67acakek&)!t*tv(lnosfi^7yet)rw
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
 
 
 # Application definition
@@ -79,9 +79,9 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'sacco_db',
-        'USER': 'root',       # Standard XAMPP user
-        'PASSWORD': '',       # Standard XAMPP password (empty)
-        'HOST': '127.0.0.1',
+        'USER': 'sacco_user',
+        'PASSWORD': 'sacco_password123',
+        'HOST': 'db',
         'PORT': '3306',
         'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
