@@ -1,5 +1,8 @@
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from members.models import Member
+
 
 class SavingsAccount(models.Model):
     member = models.OneToOneField(Member, on_delete=models.CASCADE, related_name='savings_account')
@@ -34,3 +37,14 @@ class SavingsTransaction(models.Model):
 
     def __str__(self):
         return f"{self.transaction_type.upper()} - KES {self.amount} ({self.reference_number})"
+
+
+@receiver(post_save, sender=Member)
+def create_member_savings_account(sender, instance, created, **kwargs):
+    if created and not hasattr(instance, 'savings_account'):
+        last_account = SavingsAccount.objects.order_by('-id').first()
+        next_id = (last_account.id + 1) if last_account else 1
+        SavingsAccount.objects.create(
+            member=instance,
+            account_number=f"SAV-{next_id:04d}"
+        )

@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for Loan | {{ chama.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">
+                            <i class="bi bi-file-earmark-plus text-primary me-2"></i>New Loan Application
+                        </h4>
+                        <p class="text-muted small mb-0">Submit a loan request for an active member of <strong>{{ chama.name }}</strong></p>
+                    </div>
+                    <a href="{% url 'loan_list' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Back
+                    </a>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Select Active Member *</label>
+                        <select name="member_id" class="form-select" required>
+                            <option value="">-- Choose a member --</option>
+                            {% for member in members %}
+                                <option value="{{ member.id }}">
+                                    {{ member.member_number }} — {{ member.first_name }} {{ member.last_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                        {% if not members %}
+                            <div class="form-text text-danger">
+                                No active members available. <a href="{% url 'add_member' %}">Register a member</a> first.
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Principal Amount (KES) *</label>
+                        <input type="number" name="principal_amount" step="0.01" min="100" class="form-control" placeholder="e.g. 20000.00" required>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Annual Interest Rate (%) *</label>
+                            <input type="number" name="interest_rate" step="0.01" min="0" value="12.00" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Duration (Months) *</label>
+                            <input type="number" name="duration_months" min="1" max="120" value="12" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary fw-semibold" {% if not members %}disabled{% endif %}>
+                            <i class="bi bi-check-circle me-1"></i>Submit Application
+                        </button>
+                        <a href="{% url 'loan_list' %}" class="btn btn-light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -23,8 +23,9 @@
                         <th>Full Name</th>
                         <th>National ID</th>
                         <th>Phone</th>
-                        <th>Joined</th>
+                        <th>Savings Balance</th>
                         <th>Status</th>
+                        <th class="text-end">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -34,7 +35,13 @@
                         <td class="fw-semibold">{{ member.first_name }} {{ member.last_name }}</td>
                         <td>{{ member.id_number }}</td>
                         <td>{{ member.phone_number }}</td>
-                        <td>{{ member.date_joined|date:"M d, Y" }}</td>
+                        <td class="fw-semibold text-success">
+                            {% if member.savings_account %}
+                                KES {{ member.savings_account.balance|floatformat:2 }}
+                            {% else %}
+                                KES 0.00
+                            {% endif %}
+                        </td>
                         <td>
                             <span class="badge
                                 {% if member.status == 'active' %}bg-success
@@ -43,10 +50,17 @@
                                 {{ member.get_status_display }}
                             </span>
                         </td>
+                        <td class="text-end">
+                            {% if member.savings_account %}
+                                <a href="{% url 'account_detail' member.savings_account.id %}" class="btn btn-sm btn-outline-success">
+                                    <i class="bi bi-piggy-bank me-1"></i>Savings
+                                </a>
+                            {% endif %}
+                        </td>
                     </tr>
                     {% empty %}
                     <tr>
-                        <td colspan="6" class="text-center text-muted py-5">
+                        <td colspan="7" class="text-center text-muted py-5">
                             <i class="bi bi-people fs-2 d-block mb-2"></i>
                             No members registered in <strong>{{ chama.name }}</strong> yet.
                             <div class="mt-2">

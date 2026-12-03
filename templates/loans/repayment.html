@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Loan Repayment | {{ loan.loan_number }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="fw-bold mb-1 text-success">
+                            <i class="bi bi-cash-coin me-2"></i>Record Loan Repayment
+                        </h4>
+                        <p class="text-muted small mb-0">
+                            {{ loan.member.first_name }} {{ loan.member.last_name }} &bull; Loan <code>{{ loan.loan_number }}</code>
+                        </p>
+                    </div>
+                    <a href="{% url 'loan_detail' loan.id %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>Back
+                    </a>
+                </div>
+
+                <div class="alert alert-light border mb-4">
+                    <span class="text-muted small">Outstanding Loan Balance:</span>
+                    <strong class="text-danger ms-1">KES {{ loan.balance|floatformat:2 }}</strong>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Repayment Amount (KES) *</label>
+                        <input type="number" name="amount" step="0.01" min="1" max="{{ loan.balance }}" class="form-control" placeholder="e.g. 2000.00" required autofocus>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Payment Method *</label>
+                        <select name="payment_method" class="form-select">
+                            <option value="mpesa">M-Pesa</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="cash">Cash</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Remarks / M-Pesa Reference</label>
+                        <textarea name="remarks" rows="2" class="form-control" placeholder="Optional payment note or receipt code"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success fw-semibold">
+                            <i class="bi bi-check-circle me-1"></i>Confirm Repayment
+                        </button>
+                        <a href="{% url 'loan_detail' loan.id %}" class="btn btn-light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
